@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -7,80 +6,48 @@ const portfolio = {
     title: "Ticket System",
     description:
       "Sistema Ticket completamente personalizzato sviluppato per Discord.",
-    images: [
-      "/portfolio/discord-bot/ticket.png",
-      "/portfolio/discord-bot/ticket1.png",
-      "/portfolio/discord-bot/ticket2.png",
-    ],
   },
 
   welcome: {
     title: "Welcome System",
     description:
       "Sistema di benvenuto completamente personalizzabile.",
-    images: [
-      "/portfolio/discord-bot/welcome.png",
-    ],
   },
 
   verify: {
     title: "Verify System",
     description:
       "Sistema di verifica automatico.",
-    images: [
-      "/portfolio/discord-bot/verify.png",
-      "/portfolio/discord-bot/verify1.png",
-      "/portfolio/discord-bot/verify2.png",
-    ],
   },
 
   giveaway: {
     title: "Giveaway System",
     description:
       "Sistema Giveaway avanzato.",
-    images: [
-      "/portfolio/discord-bot/giveaway.png",
-      "/portfolio/discord-bot/giveaway1.png",
-    ],
   },
 
   moderazione: {
     title: "Moderazione",
     description:
       "Comandi e pannelli di moderazione.",
-    images: [
-      "/portfolio/discord-bot/moderazione.png",
-      "/portfolio/discord-bot/moderazione1.png",
-    ],
   },
 
   application: {
     title: "Application System",
     description:
       "Sistema candidature completamente automatico.",
-    images: [
-      "/portfolio/discord-bot/application.png",
-      "/portfolio/discord-bot/application1.png",
-      "/portfolio/discord-bot/application2.png",
-      "/portfolio/discord-bot/application3.png",
-      "/portfolio/discord-bot/application4.png",
-    ],
   },
 
   "ready-tattoo": {
     title: "Ready Tattoo",
     description:
       "Tattoo pronto all'acquisto.",
-    images: [
-      "/portfolio/ready-tattoo/readytattoo.jpg",
-    ],
   },
 
   "custom-tattoo": {
     title: "Tattoo Custom",
     description:
       "Coming Soon",
-    images: [],
   },
 };
 
@@ -98,8 +65,7 @@ export default async function PortfolioPage({
 
   return (
     <main className="min-h-screen bg-zinc-950 px-6 py-24 text-white">
-
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-5xl">
 
         <Link
           href="/"
@@ -116,33 +82,35 @@ export default async function PortfolioPage({
           {project.description}
         </p>
 
-        {project.images.length === 0 ? (
-          <div className="mt-20 rounded-3xl border border-dashed border-zinc-700 p-20 text-center text-3xl text-zinc-500">
-            Coming Soon
-          </div>
-        ) : (
-          <div className="mt-16 grid gap-8 md:grid-cols-2">
+        <div className="mt-16 rounded-3xl border border-zinc-800 bg-zinc-900 p-10">
 
-            {project.images.map((image) => (
-              <div
-                key={image}
-                className="overflow-hidden rounded-3xl border border-zinc-800"
-              >
-                <Image
-                  src={image}
-                  alt={project.title}
-                  width={1400}
-                  height={900}
-                  className="h-auto w-full"
-                />
-              </div>
-            ))}
+          <h2 className="text-3xl font-bold">
+            Demo del progetto
+          </h2>
 
+          <p className="mt-5 text-zinc-400">
+            Per vedere questo progetto completo con tutte le funzionalità,
+            entra nel nostro server Discord.
+          </p>
+
+          <div className="mt-8 space-y-3 text-lg text-zinc-300">
+            <p>✔ Screenshot completi</p>
+            <p>✔ Demo funzionanti</p>
+            <p>✔ Supporto diretto</p>
+            <p>✔ Aggiornamenti continui</p>
           </div>
-        )}
+
+          <a
+            href="https://discord.com/invite/X7jwArenr"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-10 inline-flex rounded-2xl bg-blue-600 px-8 py-4 text-xl font-semibold transition hover:bg-blue-500"
+          >
+            🚀 Guarda la demo su Discord
+          </a>
+        </div>
 
       </div>
-
     </main>
   );
 }

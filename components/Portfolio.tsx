@@ -1,6 +1,4 @@
 "use client";
-
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -78,9 +76,9 @@ export default function Portfolio() {
     >
       <div className="mx-auto max-w-7xl px-6">
 
-        <h2 className="text-center text-5xl font-bold">
-          Portfolio
-        </h2>
+<h2 className="text-center text-5xl font-bold">
+  Portfolio
+</h2>
 
         <p className="mt-4 text-center text-zinc-400">
           Alcuni dei nostri lavori più recenti.
@@ -93,22 +91,21 @@ export default function Portfolio() {
               href={`/portfolio/${project.slug}`}
               className="group overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 transition duration-300 hover:-translate-y-2 hover:border-blue-500 hover:shadow-[0_0_30px_rgba(59,130,246,0.20)]"
             >
-              <div className="relative h-64 overflow-hidden bg-zinc-800">
+<div className="flex h-64 flex-col items-center justify-center bg-zinc-900 px-8 text-center">
 
-                {project.image ? (
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition duration-500 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center text-2xl text-zinc-500">
-                    Coming Soon
-                  </div>
-                )}
+  <h3 className="text-3xl font-bold text-white">
+    {project.title}
+  </h3>
 
-              </div>
+  <div className="mt-6 h-px w-16 bg-blue-500"></div>
+
+  <p className="mt-6 text-zinc-400">
+    Guarda la demo completa,
+    gli screenshot e tutte le funzionalità
+    direttamente sul nostro Discord.
+  </p>
+
+</div>
 
               <div className="p-8">
 
